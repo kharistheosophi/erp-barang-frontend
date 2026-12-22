@@ -1,59 +1,40 @@
-import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Landing from "./pages/Landing";
 import Login from "./pages/login";
 import Dashboard from "./pages/dashboard/dashboard";
 import Barang from "./pages/Barang";
 import MutasiStok from "./pages/mutasi";
 import Pembelian from "./pages/pembelian";
 import Supplier from "./pages/Supplier";
-import Gudang from "./pages/Gudang"; // 3. Tambahkan import Gudang
-import MainLayout from "./layout/MainLayout";
+import Gudang from "./pages/Gudang";
 import StokGudang from "./pages/StokGudang";
-import ProtectedRoute from "./ProtectedRoute";
 import Pelanggan from "./pages/Pelanggan";
 import PenjualanFaktur from "./pages/PenjualanFaktur";
+import Modul from "./pages/Modul";
+import MainLayout from "./layout/MainLayout";
+import ProtectedRoute from "./ProtectedRoute";
 
-// di dalam <Route path="/" ...>
-
-function App() {
+export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Rute Login: Mandiri (Tanpa Layout) */}
+        <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
-        {/* Rute Utama: Menggunakan MainLayout agar Sidebar muncul */}
-        <Route
-          path="/"
-          element={
-            <ProtectedRoute>
-              <MainLayout />
-            </ProtectedRoute>
-          }
-        >
-          <Route index element={<Dashboard />} />
+        <Route path="/register" element={<Login />} />
+        <Route element={<ProtectedRoute><MainLayout /></ProtectedRoute>}>
           <Route path="dashboard" element={<Dashboard />} />
-          <Route path="barang" element={<Barang isDashboard={false} />} />
-          <Route path="pembelian" element={<Pembelian />} />
+          <Route path="barang" element={<Barang />} />
           <Route path="supplier" element={<Supplier />} />
-          <Route path="gudang" element={<Gudang />} /> {/* 4. Daftarkan route Gudang */}
+          <Route path="pelanggan" element={<Pelanggan />} />
+          <Route path="gudang" element={<Gudang />} />
+          <Route path="pembelian" element={<Pembelian />} />
+          <Route path="penjualan" element={<PenjualanFaktur />} />
           <Route path="mutasi" element={<MutasiStok />} />
           <Route path="stok-gudang" element={<StokGudang />} />
-          <Route path="pelanggan" element={<Pelanggan />} />
-<Route path="penjualan" element={<PenjualanFaktur />} />
+          <Route path="modul/:nama" element={<Modul />} />
         </Route>
-
-        {/* Rute 404 */}
-        <Route
-          path="*"
-          element={
-            <div className="flex justify-center items-center h-screen text-2xl font-bold">
-              404 | Halaman Tidak Ditemukan
-            </div>
-          }
-        />
+        <Route path="*" element={<h2>404 | Halaman tidak ditemukan</h2>} />
       </Routes>
     </BrowserRouter>
   );
 }
-
-export default App;
