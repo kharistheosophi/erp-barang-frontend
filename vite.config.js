@@ -19,44 +19,15 @@ export default defineConfig({
         scope: '/',
         orientation: 'portrait',
         icons: [
-          {
-            src: 'pwa-192x192.png',
-            sizes: '192x192',
-            type: 'image/png'
-          },
-          {
-            src: 'pwa-512x512.png',
-            sizes: '512x512',
-            type: 'image/png'
-          },
-          {
-            src: 'pwa-512x512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'maskable'
-          }
+          { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ]
       },
       workbox: {
-        // Cache API calls ke backend Flask supaya bisa dipakai basic offline
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => url.pathname.startsWith('/gudang') ||
-                                     url.pathname.startsWith('/barang') ||
-                                     url.pathname.startsWith('/supplier') ||
-                                     url.pathname.startsWith('/pembelian') ||
-                                     url.pathname.startsWith('/mutasi') ||
-                                     url.pathname.startsWith('/stokgudang'),
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'api-cache',
-              networkTimeoutSeconds: 5,
-              cacheableResponse: {
-                statuses: [0, 200]
-              }
-            }
-          }
-        ]
+        // Naikkan batas karena bundle aplikasi lebih dari 2 MB
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024
+        // Data API sengaja tidak di-cache: aplikasi dipakai banyak toko dan akun
       }
     })
   ],
