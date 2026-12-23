@@ -81,14 +81,12 @@ const InvoicePembelianPrint = forwardRef(({ form, items }, ref) => {
       {/* --- HEADER PERUSAHAAN & JUDUL FAKTUR --- */}
       <div style={{ display: "flex", justifyContent: "space-between", ...styles.lineDouble }}>
         <div>
-          <strong style={{ fontSize: "16px" }}>CV REJEKI JAYA TEKNIK</strong><br />
-          Komplek Pertokoan Sumur Bandung - Metro<br />
-          Telp: (021) 555-7777 / Fax: -
+          <strong style={{ fontSize: "16px" }}>{JSON.parse(localStorage.getItem("user") || "{}").Toko || ""}</strong>
         </div>
         <div style={{ textAlign: "right" }}>
           <div style={styles.headerTitle}>FAKTUR PEMBELIAN</div>
           <div>No. Faktur: <strong>{values.NoFaktur || "......."}</strong></div>
-          <div>Gudang: {values.KodeGudang || "G101"} - Gudang Utama</div>
+          <div>Gudang: {values.KodeGudang || "-"}</div>
         </div>
       </div>
 
@@ -161,8 +159,7 @@ const InvoicePembelianPrint = forwardRef(({ form, items }, ref) => {
             <strong>Terbilang:</strong> # {terbilang(grandTotal)} Rupiah #
           </div>
           <div style={{ marginTop: "5px", fontSize: "11px" }}>
-            * Barang yang sudah dibeli tidak dapat ditukar/dikembalikan.<br/>
-            * Pembayaran via Transfer BCA: 123-456-7890 a/n CV Rejeki Jaya.
+            * Barang yang sudah dibeli tidak dapat ditukar/dikembalikan.
           </div>
         </div>
 

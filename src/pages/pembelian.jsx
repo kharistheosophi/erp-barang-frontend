@@ -20,6 +20,7 @@ export default function PembelianFaktur() {
   const [items, setItems] = useState([]); 
   const [historyFaktur, setHistoryFaktur] = useState([]); 
   const [supplierData, setSupplierData] = useState([]); 
+  const [gudangData, setGudangData] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const invoicePrintRef = useRef(null);
   const [searchSupplier, setSearchSupplier] = useState("");
@@ -27,6 +28,9 @@ export default function PembelianFaktur() {
   useEffect(() => {
     fetchHistory();
     fetchSuppliers();
+    API.get("/gudang/")
+      .then((res) => setGudangData(res.data.data || []))
+      .catch(() => message.error("Gagal memuat data gudang"));
   }, []);
 
   // 1. FETCH HISTORY
@@ -179,7 +183,6 @@ export default function PembelianFaktur() {
           NilaiDisc: items.reduce((a, b) => a + b.Disc, 0),
           NilaiPPn: items.reduce((a, b) => a + b.PPn, 0),
           Total: items.reduce((a, b) => a + (b.Subtotal + b.PPn), 0),
-          UserId: "U002",
           Keterangan: headerValues.Keterangan || ""
         },
         details: items.map(item => ({
@@ -315,11 +318,7 @@ export default function PembelianFaktur() {
                     <Form.Item label="Gudang" name="KodeGudang" initialValue="G001">
                       <Select
                         style={{ width: '100%' }}
-                        options={[
-                          { value: 'G001', label: 'G001 - Gudang Utama' },
-                          { value: 'G002', label: 'G002 - Gudang Cabang' },
-                          { value: 'G003', label: 'G003 - Gudang Transit' }
-                        ]}
+                        options={gudangData.map(g => ({ value: g.KodeGudang, label: `${g.KodeGudang} - ${g.NamaGudang}` }))}
                       />
                     </Form.Item>
                   </Col>

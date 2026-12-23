@@ -13,6 +13,9 @@ import {
     MenuFoldOutlined,
     MenuUnfoldOutlined,
     RightOutlined,
+    CrownOutlined,
+    AppstoreOutlined,
+    SettingOutlined,
 } from "@ant-design/icons";
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
 
@@ -82,50 +85,51 @@ export default function MainLayout() {
         ]
     };
 
+    const isOwner = ["pemilik", "admin"].includes(String(user.Role).toLowerCase());
+
     const menuItems = [
         { key: "dashboard", icon: <DashboardOutlined />, label: "Dashboard" },
         {
-    key: "master",
-    icon: <DatabaseOutlined />,
-    label: "Master Data",
-    children: [
-        { key: "barang", label: "Data Barang" },
-        { key: "supplier", label: "Data Supplier" },
-        { key: "pelanggan", label: "Data Pelanggan" },  // baru
-        { key: "gudang", label: "Data Gudang" },
-    ]
-},
-{
-    key: "transaksi",
-    icon: <ShoppingCartOutlined />,
-    label: "Transaksi",
-    children: [
-        { key: "pembelian", label: "Pembelian (Faktur)" },
-        { key: "penjualan", label: "Penjualan (Faktur)" },  // baru
-        { key: "mutasi", label: "Mutasi Stok" },
-    ]
-},
-        {
-            key: "inventori",
-            icon: <HistoryOutlined />,
-            label: "Laporan Stok",
+            key: "master", icon: <DatabaseOutlined />, label: "Master Data",
             children: [
-                { key: "stok-gudang", label: "Stok per Gudang" },
-            ]
+                { key: "barang", label: "Data Barang" },
+                { key: "supplier", label: "Data Supplier" },
+                { key: "pelanggan", label: "Data Pelanggan" },
+                { key: "gudang", label: "Data Gudang" },
+            ],
         },
         {
-            key: "pengaturan",
-            icon: <TeamOutlined />,
-            label: "User Management",
+            key: "transaksi", icon: <ShoppingCartOutlined />, label: "Transaksi",
             children: [
-                { key: "users", label: "Daftar Pengguna" },
-            ]
-        }
+                { key: "pembelian", label: "Pembelian (Faktur)" },
+                { key: "penjualan", label: "Penjualan (Faktur)" },
+                { key: "mutasi", label: "Mutasi Stok" },
+            ],
+        },
+        {
+            key: "lanjutan", icon: <AppstoreOutlined />, label: "Fitur Lanjutan",
+            children: [
+                { key: "modul/piutang", label: "Piutang" },
+                { key: "modul/pengiriman", label: "Pengiriman" },
+                { key: "modul/retur", label: "Retur" },
+                { key: "modul/kas", label: "Kas" },
+            ],
+        },
+        {
+            key: "inventori", icon: <HistoryOutlined />, label: "Laporan Stok",
+            children: [{ key: "stok-gudang", label: "Stok per Gudang" }],
+        },
+        ...(isOwner ? [{
+            key: "pengaturan", icon: <TeamOutlined />, label: "User Management",
+            children: [{ key: "users", label: "Daftar Pengguna" }],
+        }] : []),
+        { key: "paket", icon: <CrownOutlined />, label: "Paket Saya" },
+        ...(user.SuperAdmin ? [{ key: "admin", icon: <SettingOutlined />, label: "CMS Admin" }] : []),
     ];
 
     const bottomNavItems = menuItems;
 
-    const currentTopKey = location.pathname.split('/')[1] || 'dashboard';
+    const currentTopKey = location.pathname.replace(/^\/|\/$/g, '') || 'dashboard';
 
     // Cari parent key aktif (untuk highlight bottom nav saat child aktif)
     const findParentKey = (childKey) => {
@@ -411,11 +415,12 @@ export default function MainLayout() {
                         border-top: 1px solid #e2e8f0;
                         box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
                         z-index: 300;
+                        overflow-x: auto;
                         padding-bottom: env(safe-area-inset-bottom, 0px);
                     }
 
                     .bottom-nav-item {
-                        flex: 1;
+                        flex: 1 0 68px;
                         display: flex;
                         flex-direction: column;
                         align-items: center;

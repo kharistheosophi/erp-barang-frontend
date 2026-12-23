@@ -11,6 +11,9 @@ import StokGudang from "./pages/StokGudang";
 import Pelanggan from "./pages/Pelanggan";
 import PenjualanFaktur from "./pages/PenjualanFaktur";
 import Modul from "./pages/Modul";
+import PaketSaya from "./pages/PaketSaya";
+import Pengguna from "./pages/Pengguna";
+import Admin from "./pages/Admin";
 import MainLayout from "./layout/MainLayout";
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -32,6 +35,9 @@ export default function App() {
           <Route path="mutasi" element={<MutasiStok />} />
           <Route path="stok-gudang" element={<StokGudang />} />
           <Route path="modul/:nama" element={<Modul />} />
+          <Route path="paket" element={<PaketSaya />} />
+          <Route path="users" element={<Pengguna />} />
+          <Route path="admin" element={<Admin />} />
         </Route>
         <Route path="*" element={<h2>404 | Halaman tidak ditemukan</h2>} />
       </Routes>
